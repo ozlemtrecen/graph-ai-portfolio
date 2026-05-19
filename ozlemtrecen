@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generative AI for Work & Research | Portfolio</title>
+  <style>
+    :root {
+      --burgundy: #7a1f32;
+      --burgundy-dark: #531626;
+      --navy: #102a43;
+      --blue: #2f6f9f;
+      --blue-soft: #eaf3fb;
+      --white: #ffffff;
+      --paper: #f8fafc;
+      --ink: #172033;
+      --muted: #5f6f82;
+      --line: rgba(16, 42, 67, 0.14);
+      --shadow: 0 24px 70px rgba(16, 42, 67, 0.16);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(122, 31, 50, 0.16), transparent 30rem),
+        radial-gradient(circle at 92% 4%, rgba(47, 111, 159, 0.18), transparent 32rem),
+        linear-gradient(135deg, #ffffff 0%, #f4f8fb 48%, #eef4fa 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(16,42,67,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(16,42,67,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      width: min(1120px, calc(100% - 36px));
+      margin: 14px auto 0;
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(16,42,67,.08);
+    }
+
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-family: Inter, system-ui, sans-serif; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+    .mark { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--burgundy), var(--navy)); box-shadow: 0 14px 26px rgba(122,31,50,.22); }
+    .links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; font-family: Inter, system-ui, sans-serif; }
+    .links a { padding: .55rem .78rem; border-radius: 999px; color: #34465a; font-size: .9rem; transition: .2s ease; }
+    .links a:hover { background: var(--blue-soft); color: var(--burgundy); }
+
+    main { padding-bottom: 4rem; }
+    .hero { min-height: calc(100vh - 86px); display: grid; grid-template-columns: 1.12fr .88fr; gap: 2.2rem; align-items: center; padding: 4rem 0 2rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .85rem; border-radius: 999px; background: white; border: 1px solid var(--line); color: var(--burgundy); font: 800 .82rem Inter, system-ui, sans-serif; letter-spacing: .02em; box-shadow: 0 12px 28px rgba(16,42,67,.06); }
+    h1 { margin: 1.25rem 0 1.1rem; font-size: clamp(2.9rem, 6vw, 6.1rem); line-height: .94; letter-spacing: -.065em; color: var(--navy); }
+    .accent { color: var(--burgundy); }
+    .hero p { max-width: 62ch; color: #4b5d70; font-size: clamp(1.02rem, 1.6vw, 1.18rem); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.6rem; font-family: Inter, system-ui, sans-serif; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .82rem 1.1rem; border-radius: 999px; font-weight: 800; transition: .2s ease; }
+    .button.primary { color: white; background: linear-gradient(135deg, var(--burgundy), var(--navy)); box-shadow: 0 18px 36px rgba(122,31,50,.25); }
+    .button.secondary { color: var(--navy); background: white; border: 1px solid var(--line); }
+    .button:hover { transform: translateY(-2px); }
+
+    .profile-card { background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: 34px; box-shadow: var(--shadow); padding: 1rem; }
+    .profile-inner { border-radius: 27px; overflow: hidden; background: linear-gradient(180deg, white, #f7fbff); border: 1px solid rgba(16,42,67,.08); }
+    .portrait { height: 330px; border-bottom: 1px solid rgba(16,42,67,.08); overflow: hidden; background: linear-gradient(180deg, rgba(16,42,67,.03), rgba(122,31,50,.08)); }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: saturate(.92) contrast(1.02); }
+    .profile-text { padding: 1.25rem; }
+    .profile-text h2 { color: var(--navy); font-size: 1.55rem; line-height: 1.12; margin-bottom: .55rem; letter-spacing: -.03em; }
+    .profile-text p { color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(2,1fr); gap: .7rem; margin-top: 1rem; font-family: Inter, system-ui, sans-serif; }
+    .metric { padding: .9rem; border: 1px solid var(--line); background: white; border-radius: 18px; }
+    .metric strong { display: block; color: var(--burgundy); font-size: 1.2rem; }
+    .metric span { font-size: .82rem; color: var(--muted); }
+
+    section { margin-top: 2.2rem; }
+    .section-card { background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.3rem, 3vw, 2.2rem); }
+    .section-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 1.35rem; }
+    .kicker { font: 900 .74rem Inter, system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--burgundy); margin-bottom: .35rem; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -.05em; color: var(--navy); }
+    .pill { display: inline-flex; padding: .45rem .75rem; border-radius: 999px; font: 800 .8rem Inter, system-ui, sans-serif; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
+
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1rem; }
+    .copy { color: #4b5d70; font-size: 1.02rem; }
+    .copy p + p { margin-top: .9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; font-family: Inter, system-ui, sans-serif; }
+    .chip { padding: .5rem .72rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--navy); font-weight: 750; font-size: .86rem; }
+
+    .timeline { display: grid; gap: .72rem; }
+    .time-item { display: grid; grid-template-columns: auto 1fr; gap: .75rem; padding: .9rem; border-radius: 18px; background: #fbfdff; border: 1px solid var(--line); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; margin-top: .45rem; background: var(--burgundy); box-shadow: 0 0 0 6px rgba(122,31,50,.1); }
+    .time-item strong { display: block; color: var(--navy); line-height: 1.2; }
+    .time-item span { color: var(--muted); font-size: .9rem; }
+
+    .course-grid, .submissions-grid { display: grid; gap: .9rem; }
+    .course-grid { grid-template-columns: repeat(3,1fr); }
+    .submissions-grid { grid-template-columns: repeat(4,1fr); }
+    .course-feature, .submission { background: #fff; border: 1px solid var(--line); border-radius: 21px; padding: 1rem; transition: .2s ease; }
+    .course-feature:hover, .submission:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(16,42,67,.1); }
+    .icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--burgundy), var(--blue)); color: white; font-family: Inter, system-ui, sans-serif; font-weight: 900; margin-bottom: .8rem; }
+    .course-feature h3, .submission h3 { color: var(--navy); line-height: 1.15; margin-bottom: .45rem; letter-spacing: -.025em; }
+    .course-feature p, .submission p { color: var(--muted); font-size: .93rem; }
+    .week { display: inline-flex; padding: .32rem .6rem; border-radius: 999px; color: white; background: var(--burgundy); font: 850 .78rem Inter, system-ui, sans-serif; margin-bottom: .8rem; }
+    .placeholder-link { margin-top: .95rem; display: inline-flex; color: var(--blue); font: 850 .9rem Inter, system-ui, sans-serif; opacity: .82; }
+
+    .capstone { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; color: white; background: linear-gradient(135deg, var(--burgundy-dark), var(--navy) 58%, var(--blue)); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.4rem,4vw,2.4rem); overflow: hidden; position: relative; }
+    .capstone h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; letter-spacing: -.05em; margin-bottom: .65rem; }
+    .capstone p { color: rgba(255,255,255,.84); max-width: 72ch; }
+    .seal { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12); font: 900 2.6rem Inter, system-ui, sans-serif; }
+
+    footer { padding: 2rem 0 3rem; color: var(--muted); text-align: center; font: .92rem Inter, system-ui, sans-serif; }
+
+    @media (max-width: 920px) {
+      header { position: static; border-radius: 24px; }
+      nav, .section-head { align-items: flex-start; }
+      nav { flex-direction: column; }
+      .links { justify-content: flex-start; }
+      .hero, .about-grid, .capstone { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 2.2rem; }
+      .course-grid, .submissions-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .shell, header { width: min(100% - 24px, 1120px); }
+      .course-grid, .submissions-grid, .metrics { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; }
+      .portrait { height: 260px; }
+      .seal { width: 96px; height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#top" class="brand" aria-label="Portfolio home">
+        <span class="mark">AI</span>
+        <span>Research Portfolio</span>
+      </a>
+      <div class="links" aria-label="Page navigation">
+        <a href="#about">About me</a>
+        <a href="#course">Course</a>
+        <a href="#submissions">Weekly submissions</a>
+        <a href="#capstone">Capstone</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-label="Hero section">
+      <div>
+        <span class="eyebrow">Portfolio for Generative AI for Work & Research</span>
+        <h1>Responsible AI for <span class="accent">research, communication</span> and clinical science.</h1>
+        <p>
+          A one-page learning portfolio documenting my progress through the Generative AI for Work & Research course. The focus is on practical, ethical, and verifiable AI use for literature work, data analysis, scientific writing, visual communication, and professional productivity.
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="#submissions">View weekly work</a>
+          <a class="button secondary" href="#about">About this portfolio</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <div class="profile-inner">
+          <div class="portrait">
+            <img alt="Professional portrait" src="data:image/jpeg;base64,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" />
+          </div>
+          <div class="profile-text">
+            <h2>Medical microbiology specialist with a focus on public health, vaccines and data-informed research.</h2>
+            <p>Interested in using AI as a rigorous assistant for scientific workflows, not as a replacement for expert judgement.</p>
+            <div class="metrics">
+              <div class="metric"><strong>MD</strong><span>Clinical microbiology background</span></div>
+              <div class="metric"><strong>AI</strong><span>Research productivity workflows</span></div>
+              <div class="metric"><strong>Data</strong><span>R & Python foundations</span></div>
+              <div class="metric"><strong>Comms</strong><span>Science communication</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section-card" aria-labelledby="about-title">
+      <div class="section-head">
+        <div>
+          <div class="kicker">About me</div>
+          <h2 id="about-title">Clinical microbiology meets AI-assisted research practice.</h2>
+        </div>
+        <span class="pill">Professional profile</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="copy">
+          <p>
+            I am a medical doctor and medical microbiology specialist working across diagnostic microbiology, culture-based methods, antimicrobial susceptibility testing, public health laboratory workflows, and quality-oriented laboratory practice.
+          </p>
+          <p>
+            My research interests include vaccines, respiratory virus epidemiology, surveillance, machine learning in diagnostic microbiology, and science communication. I am especially interested in how generative AI can support clearer writing, faster evidence organization, more reproducible analysis, and better communication without compromising scientific integrity.
+          </p>
+          <div class="chips">
+            <span class="chip">Medical microbiology</span>
+            <span class="chip">Vaccinology</span>
+            <span class="chip">Machine learning</span>
+            <span class="chip">Public health</span>
+            <span class="chip">Research writing</span>
+            <span class="chip">Visual communication</span>
+          </div>
+        </div>
+
+        <div class="timeline" aria-label="Professional highlights">
+          <div class="time-item"><span class="dot"></span><div><strong>Clinical microbiology practice</strong><span>Diagnostics, culture techniques and antimicrobial susceptibility testing</span></div></div>
+          <div class="time-item"><span class="dot"></span><div><strong>Public health laboratory experience</strong><span>Surveillance-oriented viral diagnostics and quality systems</span></div></div>
+          <div class="time-item"><span class="dot"></span><div><strong>Scientific society involvement</strong><span>Early-career leadership, education and vaccine-related collaborations</span></div></div>
+          <div class="time-item"><span class="dot"></span><div><strong>Research and communication</strong><span>Scientific manuscripts, conference work, data analysis and outreach</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="course" class="section-card" aria-labelledby="course-title">
+      <div class="section-head">
+        <div>
+          <div class="kicker">About the course</div>
+          <h2 id="course-title">Generative AI for Work & Research</h2>
+        </div>
+        <span class="pill">8-week learning portfolio</span>
+      </div>
+
+      <div class="copy" style="margin-bottom:1.2rem; max-width:82ch;">
+        <p>
+          The course explores practical generative AI skills for professional and research settings, including content creation, document workflows, presentations, no-code websites, automated data analysis, literature review support, knowledge management, custom chatbots, task automation and a final capstone project.
+        </p>
+      </div>
+
+      <div class="course-grid">
+        <article class="course-feature"><div class="icon">01</div><h3>Writing and documents</h3><p>Using AI to structure reports, manuscripts, summaries and professional communication while preserving accuracy and authorship.</p></article>
+        <article class="course-feature"><div class="icon">02</div><h3>Presentations and websites</h3><p>Designing clear academic outputs, visual explanations and web-based portfolios without frameworks.</p></article>
+        <article class="course-feature"><div class="icon">03</div><h3>Data analysis support</h3><p>Exploring AI-assisted cleaning, analysis planning, visualization and reproducibility checks.</p></article>
+        <article class="course-feature"><div class="icon">04</div><h3>Literature workflows</h3><p>Supporting search strategy, evidence mapping, synthesis and structured reading notes.</p></article>
+        <article class="course-feature"><div class="icon">05</div><h3>Custom assistants</h3><p>Designing domain-specific chatbots for research, education, project management and communication.</p></article>
+        <article class="course-feature"><div class="icon">06</div><h3>Responsible practice</h3><p>Keeping outputs transparent, privacy-conscious, verifiable and ready for expert review.</p></article>
+      </div>
+    </section>
+
+    <section id="submissions" class="section-card" aria-labelledby="submissions-title">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Learning archive</div>
+          <h2 id="submissions-title">My weekly submissions</h2>
+        </div>
+        <span class="pill">Placeholders for links</span>
+      </div>
+
+      <div class="submissions-grid">
+        <article class="submission"><div><div class="week">Week 1</div><h3>AI foundations</h3><p>Reflection, prompt experiments and productivity map.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 2</div><h3>Document workflow</h3><p>AI-assisted writing, editing and structured communication.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 3</div><h3>Presentation design</h3><p>Academic slides, visual communication and storytelling.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 4</div><h3>Data analysis</h3><p>Cleaning, visualization and reproducibility notes.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 5</div><h3>Literature review</h3><p>Evidence organization, search support and synthesis.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 6</div><h3>Knowledge system</h3><p>Research dashboard, notes or project organization.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 7</div><h3>Custom chatbot</h3><p>Assistant concept, testing plan and limitations.</p></div><span class="placeholder-link">Add link</span></article>
+        <article class="submission"><div><div class="week">Week 8</div><h3>Capstone</h3><p>Final applied AI workflow for real professional use.</p></div><span class
